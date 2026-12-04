@@ -111,12 +111,12 @@
           <p class="eyebrow">YOUR WORKSPACE</p>
           <h2>Business overview</h2>
         </div>
-        <span class="demo-tag">DEMO PREVIEW</span>
+        <span id="workspace-badge" class="demo-tag">DEMO PREVIEW</span>
       </div>
       <div class="cards">
-        <article class="card"><p>Customer messages</p><strong>12</strong><small>Sample data (not live)</small></article>
-        <article class="card"><p>Open orders</p><strong>08</strong><small>Sample data (not live)</small></article>
-        <article class="card"><p>Invoices</p><strong>05</strong><small>Sample data (not live)</small></article>
+        <article class="card"><p>Customer messages</p><strong id="count-messages">12</strong><small id="label-messages">Sample data (not live)</small></article>
+        <article class="card"><p>Open orders</p><strong id="count-orders">08</strong><small id="label-orders">Sample data (not live)</small></article>
+        <article class="card"><p>Invoices</p><strong id="count-invoices">05</strong><small id="label-invoices">Sample data (not live)</small></article>
       </div>
       <div class="panel">
         <h3>AI assistant preview</h3>
@@ -144,20 +144,25 @@
   <div id="auth-modal" class="modal" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Customer Account Preview</h3>
+        <h3>Customer Account</h3>
         <button id="close-auth-btn" class="close-btn" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="card-desc">Real login, database accounts, and live billing will be connected in upcoming stages. You can preview how account access will work below.</p>
+      <p id="auth-user-banner" class="card-desc">Sign in or create a free customer account powered by Supabase.</p>
       <form id="auth-form" class="contact-form">
         <input type="email" id="auth-email" placeholder="Business email" required>
-        <input type="password" id="auth-password" placeholder="Password" required>
-        <button class="button" type="submit">Preview Sign In</button>
+        <input type="password" id="auth-password" placeholder="Password (at least 6 characters)" minlength="6" required>
+        <div class="hero-actions">
+          <button id="login-submit-btn" class="button" type="submit">Sign In</button>
+          <button id="signup-btn" class="button button-secondary" type="button">Create Account</button>
+        </div>
       </form>
+      <button id="logout-btn" class="button button-secondary" type="button" hidden>Sign Out</button>
       <p id="auth-status" class="status-note" role="status"></p>
     </div>
   </div>
 
-  <footer>© <span id="year"></span> QINSHI AI GLOBAL · Early build (Demo data until backend is connected)</footer>
+  <footer>© <span id="year"></span> QINSHI AI GLOBAL · Free-tier Supabase Auth connected</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
