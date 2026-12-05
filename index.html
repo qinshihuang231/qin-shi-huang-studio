@@ -118,6 +118,21 @@
         <article class="card"><p>Open orders</p><strong id="count-orders">08</strong><small id="label-orders">Sample data (not live)</small></article>
         <article class="card"><p>Invoices</p><strong id="count-invoices">05</strong><small id="label-invoices">Sample data (not live)</small></article>
       </div>
+
+      <div id="live-actions-panel" class="panel" hidden>
+        <h3>Add Live Business Record</h3>
+        <p class="card-desc">Add a real entry to your Supabase database and watch your counters update.</p>
+        <form id="quick-record-form" class="contact-form">
+          <input type="text" id="record-title" placeholder="Title or customer name (e.g. Order #101 or Client inquiry)" required>
+          <div class="hero-actions">
+            <button id="add-message-btn" class="button" type="button">+ Message</button>
+            <button id="add-order-btn" class="button button-secondary" type="button">+ Order</button>
+            <button id="add-invoice-btn" class="button button-secondary" type="button">+ Invoice</button>
+          </div>
+        </form>
+        <p id="record-status" class="status-note" role="status"></p>
+      </div>
+
       <div class="panel">
         <h3>AI assistant preview</h3>
         <p id="assistant-message">Hello! I'm the QINSHI demo assistant. Try the button to see a sample response.</p>
@@ -161,7 +176,7 @@
     </div>
   </div>
 
-  <footer>© <span id="year"></span> QINSHI AI GLOBAL · Free-tier Supabase Auth connected</footer>
+  <footer>© <span id="year"></span> QINSHI AI GLOBAL · Free-tier Supabase Auth &amp; Database</footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
